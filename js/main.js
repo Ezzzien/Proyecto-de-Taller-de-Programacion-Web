@@ -1,9 +1,5 @@
 /**
  * ====================================================================
- * ATR Brostería - Chancay
- * Proyecto: Taller de Programación Web (Sección 21583 - Grupo 4)
- * Script principal: main.js
- * 
  * Módulos implementados:
  * 1. Estado del local en tiempo real (Horarios comerciales)
  * 2. Navegación móvil accesible (Menú hamburguesa + ARIA)
@@ -25,8 +21,8 @@
    ==================================================================== */
 
 // Horarios de atención:
-// Lunes a Viernes: 12:00 a 22:00
-// Sábados y Domingos: 12:00 a 23:00
+// Lunes a Viernes: 
+// Sábados y Domingos: 
 const HORARIOS_NEGOCIO = {
   semana: { apertura: 12, cierre: 22, textoCierre: '10:00 pm' },
   finDeSemana: { apertura: 12, cierre: 23, textoCierre: '11:00 pm' },
