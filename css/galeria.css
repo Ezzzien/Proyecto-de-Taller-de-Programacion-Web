@@ -1,77 +1,82 @@
-/* Estilos de la galería */
+/* ====================================================================
+   ATR BROSTERÍA - ESTILOS DE LA GALERÍA MULTIMEDIA
+   ==================================================================== */
 
-
-/* Video */
+/* Video corporativo */
 .video-contenedor {
-  max-width: 860px;
+  max-width: 880px;
   margin: 0 auto;
 }
 
 .video-contenedor video {
   width: 100%;
-  border-radius: var(--radio);
+  border-radius: var(--radio-lg);
   box-shadow: var(--sombra-elevada);
   background-color: var(--color-oscuro);
+  border: 1px solid rgba(226, 232, 240, 0.8);
 }
 
 .video-contenedor figcaption,
 .audio-contenedor figcaption {
   text-align: center;
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   color: var(--color-gris);
-  margin-top: 0.6rem;
+  margin-top: 0.75rem;
   font-style: italic;
 }
 
-/* Audio */
+/* Audio de bienvenida */
 .audio-contenedor {
-  max-width: 560px;
+  max-width: 580px;
   margin: 0 auto;
   background-color: #FFFFFF;
-  border-radius: var(--radio);
-  box-shadow: var(--sombra-tarjeta);
-  padding: 1.4rem;
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-elevada);
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  padding: 1.8rem 2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.8rem;
+  gap: 1rem;
 }
 
 .audio-icono {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--color-primario), var(--color-acento));
+  width: 68px;
+  height: 68px;
+  border-radius: var(--radio-full);
+  background: var(--grad-primario);
   color: #FFFFFF;
-  font-size: 1.5rem;
+  font-size: 1.7rem;
+  box-shadow: var(--sombra-primario);
   animation: latido 2.4s ease infinite;
 }
 
 .audio-contenedor audio {
   width: 100%;
+  border-radius: var(--radio-full);
 }
 
 /* Rejilla de fotos */
 .grid-galeria {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  /* móvil: 2 columnas compactas =======*/
-  gap: 0.8rem;
+  gap: 1rem;
 }
 
 @media (min-width: 768px) {
   .grid-galeria {
     grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
+    gap: 1.25rem;
   }
 }
 
 @media (min-width: 1280px) {
   .grid-galeria {
     grid-template-columns: repeat(4, 1fr);
+    gap: 1.4rem;
   }
 }
 
@@ -82,23 +87,30 @@
   overflow: hidden;
   cursor: zoom-in;
   box-shadow: var(--sombra-tarjeta);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  transition: all var(--transicion);
+}
+
+.item-galeria:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sombra-flotante);
+  border-color: rgba(255, 111, 0, 0.3);
 }
 
 .item-galeria img {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  transition: transform 0.5s ease, filter 0.4s ease;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
 }
 
 .item-galeria:hover img {
-  transform: scale(1.1);
-  filter: brightness(0.75);
+  transform: scale(1.08);
+  filter: brightness(0.85);
 }
 
 .item-galeria::after {
   content: "\f00e";
-  /* icono fa-magnifying-glass-plus */
   font-family: "Font Awesome 6 Free";
   font-weight: 900;
   position: absolute;
@@ -106,8 +118,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.6rem;
+  font-size: 1.8rem;
   color: #FFFFFF;
+  background: rgba(183, 28, 28, 0.35);
+  backdrop-filter: blur(2px);
   opacity: 0;
   transition: opacity 0.35s ease;
 }
@@ -116,7 +130,7 @@
   opacity: 1;
 }
 
-/* Primera foto destacada a doble ancho en pantallas grandes */
+/* Primera foto destacada en pantallas grandes */
 @media (min-width: 1024px) {
   .item-galeria.destacada {
     grid-column: span 2;
@@ -133,10 +147,13 @@
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 1.6rem 0.8rem 0.5rem;
-  background: linear-gradient(transparent, rgba(38, 50, 56, 0.9));
+  z-index: 2;
+  padding: 1.8rem 1rem 0.65rem;
+  background: linear-gradient(transparent, rgba(15, 23, 42, 0.9));
   color: #FFFFFF;
-  font-size: 0.82rem;
+  font-family: var(--fuente-titulos);
+  font-size: 0.88rem;
+  font-weight: 600;
   opacity: 0;
   transition: opacity 0.35s ease;
 }

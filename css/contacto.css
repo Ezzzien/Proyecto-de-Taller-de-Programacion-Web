@@ -1,184 +1,269 @@
-/* Estilos de la página de contacto */
-
+/* ====================================================================
+   ATR BROSTERÍA - ESTILOS DE LA PÁGINA DE CONTACTO Y PROVEEDORES
+   ==================================================================== */
 
 /* Estructura principal */
 .contacto-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
+  gap: 2.5rem;
   align-items: start;
 }
 
-/* Sidebar */
 @media (min-width: 1024px) {
-  .contacto-grid { grid-template-columns: 1.6fr 1fr; }
+  .contacto-grid {
+    grid-template-columns: 1.65fr 1fr;
+  }
 }
 
-/* Cotizador */
+/* Caja de proveedores (RF-P1-04) */
+#seccion-proveedores {
+  background: var(--color-crema-suave) !important;
+  padding: 1.35rem !important;
+  border-radius: var(--radio) !important;
+  border: 1.5px dashed var(--color-acento) !important;
+  box-shadow: 0 4px 12px rgba(255, 111, 0, 0.08) !important;
+  margin-bottom: 1.25rem !important;
+  animation: aparecerArriba 0.35s ease both;
+}
+
+#seccion-proveedores h4 {
+  font-family: var(--fuente-titulos);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-primario);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem !important;
+}
+
+/* Cotizador interactivo */
 .cotizador {
-  margin-top: 2rem;
-  padding: 1.4rem;
+  margin-top: 2.5rem;
+  padding: 1.6rem 1.8rem;
   border-radius: var(--radio);
-  background-color: var(--color-crema);
-  border: 2px dashed #F0C24B;
+  background: linear-gradient(135deg, #FFFDF5 0%, #FFF8E1 100%);
+  border: 2px dashed #F59E0B;
+  box-shadow: var(--sombra-tarjeta);
+  position: relative;
+  overflow: hidden;
+}
+
+.cotizador::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 100%;
+  background: var(--grad-acento);
 }
 
 .cotizador h3 {
-  font-size: 1.1rem;
-  margin-bottom: 0.4rem;
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .cotizador h3 i { color: var(--color-acento); }
 
 .cotizador p {
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   color: var(--color-gris);
-  margin-bottom: 0.9rem;
+  margin-bottom: 1.2rem;
+  line-height: 1.55;
 }
 
 .resultado-cotizador {
-  margin-top: 0.9rem;
-  padding: 0.9rem 1.1rem;
-  border-radius: 8px;
-  background-color: #E8F5E9;
+  margin-top: 1.1rem;
+  padding: 1.1rem 1.3rem;
+  border-radius: var(--radio-sm);
+  background-color: #ECFDF5;
   border-left: 5px solid var(--color-exito);
-  color: #1B5E20;
-  font-size: 0.95rem;
+  color: #065F46;
+  font-size: 0.98rem;
+  box-shadow: var(--sombra-sm);
+  animation: aparecerArriba 0.35s ease;
+}
+
+.resultado-cotizador:empty {
+  display: none;
 }
 
 .resultado-cotizador strong {
   font-family: var(--fuente-titulos);
+  color: #047857;
 }
 
-/* Barra lateral */
+/* Barra lateral de información de contacto */
 .contacto-sidebar {
   display: grid;
-  gap: 1.2rem;
+  gap: 1.5rem;
 }
 
 .tarjeta-info {
-  padding: 1.2rem 1.3rem;
+  padding: 1.6rem;
+  background-color: #FFFFFF;
+  border-radius: var(--radio);
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  box-shadow: var(--sombra-tarjeta);
+  transition: all var(--transicion);
+}
+
+.tarjeta-info:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-elevada);
 }
 
 .tarjeta-info h3 {
-  font-size: 1.02rem;
-  margin-bottom: 0.6rem;
+  font-size: 1.15rem;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .tarjeta-info h3 i {
   color: var(--color-acento);
-  margin-right: 0.35rem;
 }
 
 .tarjeta-info p {
-  font-size: 0.92rem;
-  color: #37474F;
+  font-size: 0.95rem;
+  color: var(--color-gris);
+  line-height: 1.6;
 }
 
 .tarjeta-info .referencia {
-  margin-top: 0.5rem;
-  font-size: 0.84rem;
-  color: var(--color-gris);
+  margin-top: 0.6rem;
+  font-size: 0.86rem;
+  color: var(--color-gris-claro);
   font-style: italic;
 }
 
-.tarjeta-info .badge { margin-top: 0.7rem; }
+.tarjeta-info .badge {
+  margin-top: 0.85rem;
+}
 
-/* Tabla de horarios compacta del sidebar */
+/* Tabla de horarios compacta */
 .tabla-horarios {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
+  margin-top: 0.6rem;
+  border-radius: var(--radio-sm);
+  overflow: hidden;
 }
 
 .tabla-horarios thead {
-  background-color: var(--color-primario);
+  background: var(--grad-primario);
   color: #FFFFFF;
 }
 
 .tabla-horarios th,
 .tabla-horarios td {
-  padding: 0.5rem 0.7rem;
+  padding: 0.65rem 0.85rem;
   border-bottom: 1px solid var(--color-borde);
   text-align: left;
 }
 
-.tabla-horarios tbody tr:nth-child(even) { background-color: var(--color-crema); }
+.tabla-horarios tbody tr:nth-child(even) {
+  background-color: #FFFDF9;
+}
 
-/* Mapa */
+/* Mapa embebido */
 .mapa-grande iframe {
   width: 100%;
-  height: 360px;
+  height: 380px;
   border: 0;
-  border-radius: var(--radio);
-  box-shadow: var(--sombra-tarjeta);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-elevada);
 }
 
 @media (min-width: 768px) {
-  .mapa-grande iframe { height: 460px; }
+  .mapa-grande iframe { height: 480px; }
 }
 
-/* Preguntas frecuentes */
-.contenedor-faq { max-width: 860px; }
+/* Acordeón de preguntas frecuentes (FAQ) */
+.contenedor-faq {
+  max-width: 900px;
+  margin: 0 auto;
+}
 
 .faq-lista {
   display: grid;
-  gap: 0.8rem;
+  gap: 1rem;
 }
 
 .faq-item {
   background-color: #FFFFFF;
   border-radius: var(--radio);
+  border: 1px solid rgba(226, 232, 240, 0.85);
   box-shadow: var(--sombra-tarjeta);
   overflow: hidden;
+  transition: all var(--transicion);
+}
+
+.faq-item:hover {
+  border-color: rgba(255, 111, 0, 0.3);
+  box-shadow: var(--sombra-elevada);
 }
 
 .faq-pregunta {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 1.2rem;
   width: 100%;
-  padding: 1rem 1.2rem;
+  padding: 1.2rem 1.5rem;
   border: none;
   background-color: transparent;
   font-family: var(--fuente-titulos);
-  font-weight: 600;
-  font-size: 0.98rem;
+  font-weight: 700;
+  font-size: 1.05rem;
   color: var(--color-texto);
   text-align: left;
   cursor: pointer;
-  transition: background-color var(--transicion), color var(--transicion);
+  transition: all var(--transicion);
 }
 
-.faq-pregunta:hover { background-color: var(--color-crema); }
+.faq-pregunta:hover {
+  background-color: #FFFDF5;
+  color: var(--color-primario);
+}
 
 .faq-pregunta i.fa-circle-question {
   color: var(--color-acento);
-  margin-right: 0.5rem;
+  margin-right: 0.6rem;
+  font-size: 1.15rem;
 }
 
 .faq-pregunta .flecha {
-  transition: transform 0.3s ease;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   color: var(--color-primario);
+  font-size: 1.1rem;
 }
 
 .faq-pregunta[aria-expanded="true"] .flecha {
   transform: rotate(180deg);
+  color: var(--color-acento);
 }
 
 .faq-respuesta {
-  padding: 0 1.2rem 1.1rem;
-  animation: desplegarFaq 0.3s ease;
+  padding: 0 1.5rem 1.4rem;
+  animation: desplegarFaq 0.35s ease;
 }
 
 .faq-respuesta p {
-  font-size: 0.93rem;
+  font-size: 0.98rem;
   color: var(--color-gris);
+  line-height: 1.65;
 }
 
 @keyframes desplegarFaq {
-  from { opacity: 0; transform: translateY(-6px); }
+  from { opacity: 0; transform: translateY(-8px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
@@ -186,16 +271,16 @@
 .campo-politicas .opcion-check {
   display: flex;
   align-items: flex-start;
-  gap: 0.55rem;
-  font-size: 0.9rem;
-  color: var(--color-texto);
-  font-weight: 400;
+  gap: 0.65rem;
+  font-size: 0.93rem;
+  color: var(--color-gris);
   cursor: pointer;
+  line-height: 1.5;
 }
 
 .campo-politicas .opcion-check input {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   margin-top: 2px;
   accent-color: var(--color-acento);
   cursor: pointer;
